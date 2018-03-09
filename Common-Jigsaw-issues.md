@@ -168,6 +168,6 @@ module com.example.app {
 }
 ```
 
-You should neither use the older annotation `javax.annotation.Generated` nor add `java.xml.ws.annotation` to your module descriptor, because this module is deprecated and scheduled to removal in future Java versions.
+Another alternative is to use `javax.annotation.Generated`, but the one that comes from `jsr250` dependency. Do not add `java.xml.ws.annotation` to your module descriptor, because this module is deprecated and scheduled to removal in future Java versions.
 
 It is also possible to write a code generator that detects whether `javax.annotation.processing.Generated` is available, and generates the code suitable either for Java 9 or older releases.

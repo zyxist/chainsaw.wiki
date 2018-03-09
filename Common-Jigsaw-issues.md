@@ -127,7 +127,7 @@ module com.example.app {
 }
 ```
 
-Do not add `requires 'java.xml.ws.annotation'` to your module descriptor - it will cause a conflict with JSR-250.
+Do not add `requires 'java.xml.ws.annotation'` to your module descriptor - it will cause a conflict with JSR-250. It addition, it is deprecated and will be removed in future Java versions.
 
 ## Ratpack HTTP server
 
@@ -157,3 +157,17 @@ module com.example.app {
 ```
 
 Note that this is a temporary setup that artifically combines all Ratpack projects into a single module with unstable name. The support for Jigsaw is planned for the future versions of the project.
+
+## Code generation
+
+If you use an annotation processor to generate some Java code, annotate your generated class with `javax.annotation.processing.Generated` annotation, which is available since Java 9. It requires to add `java.compiler` module to your module descriptor:
+
+```java
+module com.example.app {
+   requires java.compiler;
+}
+```
+
+You should neither use the older annotation `javax.annotation.Generated` nor add `java.xml.ws.annotation` to your module descriptor, because this module is deprecated and scheduled to removal in future Java versions.
+
+It is also possible to write a code generator that detects whether `javax.annotation.processing.Generated` is available, and generates the code suitable either for Java 9 or older releases.

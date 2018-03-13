@@ -26,6 +26,10 @@ Both project and test resources are accessible inside unit tests.
 
 Unit tests don't have their own module descriptor. To make additional test modules (such as Mockito) accessible, use `javaModule.extraTestModules` flag.
 
+## Incremental compilation
+
+It is known to work (see: [IncrementalCompilationSpec.groovy](https://github.com/zyxist/chainsaw/blob/master/src/test/groovy/com/zyxist/chainsaw/integration/IncrementalCompilationSpec.groovy) test case)
+
 ## Javadocs
 
 The plugin recognizes and reconfigures `javadoc` task. It is also known to work with Nebula Javadoc JAR plugin.
@@ -36,7 +40,7 @@ It is possible to run Jigsaw application, using `run` task.
 
 ## Creating start scripts
 
-Currently, there is a limited support for creating start scripts. The basic Jigsaw flags are applied, but e.g. `--patch-module` flags and any customizations must be added manually.
+As of 0.3.0, there is a number of issues related to the generated start scripts. They are going to be fixed in the upcoming releases.
 
 Note that Java does not currently support building uber-JARs for modular application (JAR archive can contain at most one Jigsaw module). This is expected to change in the future Java versions.
 

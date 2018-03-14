@@ -35,6 +35,6 @@ The `hacks` section offers the following methods:
  * `opens('moduleName', 'packageName', 'reflectingModule')` produces `--add-opens moduleName/packageName=reflectingModule`
  * `reads('moduleName', 'targetModule')` produces `--add-reads moduleName=targetModule`
  * `exports('moduleName', 'packageName', 'readingModule')` produces `--add-exports moduleName/packageName=readingModule`
- * `patches('patchedDependency', 'patchingDependency')` produces `--patch-modules` flags. Note that this method accepts dependency names (`groupId:artifactId`), as specified in `patch` section, in the dependencies. Chainsaw takes care of translating the artifact IDs into actual locations of JAR archives.
+ * `patches('patchingDependency', 'patchedModule')` produces `--patch-modules` flags. The first argument is the dependency ID (`group:artifact`), and the second - the module being patched.
 
 All patching dependencies must be specified in a special patch configuration.

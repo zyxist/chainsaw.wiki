@@ -11,7 +11,7 @@ javaModule.hacks {
    opens('java.base', 'java.lang', 'com.google.guice')
    reads('com.example.mymodule', 'ALL-UNNAMED')
    exports('com.example.mymodule', 'com.example.mymodule.somePackage', 'com.example.anotherModule')
-   patches('com.google.code.findbugs:jsr305', 'javax.annotation:jsr250-api')
+   patches('com.google.code.findbugs:jsr305', 'jsr250.api')
 }
 
 dependencies {
